@@ -14,7 +14,10 @@ import java.util.Set;
 
 /**
  * Creates Enums for Endpoint parameters
+ * <p>
+ * Runs on each request so the stream enums follow the platform catalog reloads.
  */
+@io.quarkus.smallrye.openapi.OpenApiFilter(stages = io.quarkus.smallrye.openapi.OpenApiFilter.RunStage.RUNTIME_PER_REQUEST)
 public class OpenAPIFilter implements OASFilter {
 
     @Override

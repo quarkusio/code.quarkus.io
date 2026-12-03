@@ -227,8 +227,8 @@ public class QuarkusProjectServiceTest {
     }
 
     @Test
-    @DisplayName("Create a Gradle project with java 17")
-    void testGradle17(TestInfo info) throws IOException, QuarkusCommandException, ArchiveException {
+    @DisplayName("Create a Gradle project with java 25")
+    void testGradle25(TestInfo info) throws IOException, QuarkusCommandException, ArchiveException {
         // When
         QuarkusProjectService creator = getProjectService();
 
@@ -236,17 +236,17 @@ public class QuarkusProjectServiceTest {
                 platformService.recommendedPlatformInfo(),
                 ProjectDefinition.builder()
                         .groupId("com.gr")
-                        .artifactId("test-gradle-17-app")
+                        .artifactId("test-gradle-25-app")
                         .buildTool("GRADLE")
-                        .javaVersion(17)
+                        .javaVersion(25)
                         .build());
         Entry<File, List<String>> testDir = QuarkusProjectTestUtils.extractProject(proj);
-        Path projDir = Paths.get(testDir.getKey().toString(), "test-gradle-17-app");
+        Path projDir = Paths.get(testDir.getKey().toString(), "test-gradle-25-app");
 
         // Then
         assertThat(projDir.resolve("build.gradle"))
-                .satisfies(checkContains("sourceCompatibility = JavaVersion.VERSION_17"))
-                .satisfies(checkContains("targetCompatibility = JavaVersion.VERSION_17"));
+                .satisfies(checkContains("sourceCompatibility = JavaVersion.VERSION_25"))
+                .satisfies(checkContains("targetCompatibility = JavaVersion.VERSION_25"));
     }
 
     @Test

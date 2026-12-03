@@ -53,12 +53,12 @@ jobs:
             echo "release_version=${release_version}" >> $GITHUB_OUTPUT
           fi
 
-      - name: Set up JDK 21
+      - name: Set up JDK 25
         if: steps.check_changes.outputs.skip == 'false'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
           cache: 'maven'
           server-id: central
           server-username: MAVEN_USERNAME

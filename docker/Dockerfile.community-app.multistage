@@ -1,5 +1,5 @@
 ## Stage 1 : build with maven builder image
-FROM registry.access.redhat.com/ubi9/openjdk-21:1.24-5 AS build
+FROM registry.access.redhat.com/ubi10/openjdk-25:1.24-23 AS build
 ARG MAVEN_BUILD_EXTRA_ARGS=
 RUN echo "$MAVEN_BUILD_EXTRA_ARGS"
 USER root
@@ -20,12 +20,12 @@ USER 185
 RUN cd /usr/src/app/ && ./mvnw clean install -DskipTests -Dlib -Dcommunity-app $MAVEN_BUILD_EXTRA_ARGS
 
 ## Stage 2 : create the docker final image
-FROM registry.access.redhat.com/ubi9/openjdk-21:1.24-5
+FROM registry.access.redhat.com/ubi10/openjdk-25-runtime:1.24
 
 ARG MAVEN_EXTRA_ARGS=
 RUN echo "$MAVEN_EXTRA_ARGS"
 
-ENV LANG='en_US.UTF-8' LANGUAGE='en_US:en' QUARKUS_LOCAL_REPO=/tmp/.m2
+ENV LANGUAGE='en_US:en' QUARKUS_LOCAL_REPO=/tmp/.m2
 
 RUN mkdir $QUARKUS_LOCAL_REPO \
     && chown 185 $QUARKUS_LOCAL_REPO \
@@ -39,6 +39,7 @@ COPY --from=build --chown=185 usr/src/app/community-app/target/quarkus-app/quark
 
 EXPOSE 8080
 USER 185
-ENV AB_JOLOKIA_OFF=""
-ENV JAVA_OPTS_APPEND="-Dquarkus.http.host=0.0.0.0 -Djava.util.logging.manager=org.jboss.logmanager.LogManager -Dfile.encoding=UTF-8 $MAVEN_EXTRA_ARGS"
+ENV JAVA_OPTS_APPEND="-Dquarkus.http.host=0.0.0.0 -Djava.util.logging.manager=org.jboss.logmanager.LogManager $MAVEN_EXTRA_ARGS"
 ENV JAVA_APP_JAR="/deployments/quarkus-run.jar"
+
+ENTRYPOINT [ "/opt/jboss/container/java/run/run-java.sh" ]

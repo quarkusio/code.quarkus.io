@@ -9,20 +9,20 @@
         <code-quarkus.version>${project.version}</code-quarkus.version>
 
         <compiler-plugin.version>3.16.0</compiler-plugin.version>
-        <maven.compiler.release>21</maven.compiler.release>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-        <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
+        <quarkus.platform.version>4.0.1</quarkus.platform.version>
 
         <skipITs>true</skipITs>
         <surefire-plugin.version>3.6.1</surefire-plugin.version>
-        <quarkus-web-bundler.version>3.0.0</quarkus-web-bundler.version>
-        <quarkus-playwright.version>2.5.0</quarkus-playwright.version>
+        <quarkus-web-bundler.version>4.0.0</quarkus-web-bundler.version>
+        <quarkus-playwright.version>4.0.0</quarkus-playwright.version>
         <quarkus.qute-web.version>3.4.5</quarkus.qute-web.version>
 
 
