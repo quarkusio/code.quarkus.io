@@ -22,6 +22,7 @@ import java.util.stream.Collectors;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.equalTo;
+import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.notNullValue;
@@ -434,5 +435,23 @@ class CodeQuarkusResourceTest {
                 projectService.getCreatedProject(), equalTo(
                         ProjectDefinition.builder().artifactId("test-app-with-a-few-arg").version("1.0.0").buildTool("GRADLE")
                                 .extensions(Set.of("neo4j", "amazon-lambda-http")).build()));
+    }
+
+    @Test
+    @DisplayName("OpenAPI document should list the available stream keys")
+    void openApiShouldListStreamKeys() {
+        String[] streamKeys = platformService.streamKeys().toArray(String[]::new);
+        given()
+                .when()
+                .get("/q/openapi?format=json")
+                .then()
+                .log().ifValidationFails()
+                .statusCode(200)
+                .body("components.schemas.ProjectDefinition.properties.streamKey.enum",
+                        containsInAnyOrder(streamKeys))
+                .body("paths.'/api/extensions/stream/{streamKey}'.get.parameters.find { it.name == 'streamKey' }.schema.enum",
+                        containsInAnyOrder(streamKeys))
+                .body("paths.'/api/download'.get.parameters.find { it.name == 'S' }.schema.enum",
+                        containsInAnyOrder(streamKeys));
     }
 }
