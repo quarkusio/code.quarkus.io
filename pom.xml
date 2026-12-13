@@ -20,7 +20,7 @@
         <quarkus.platform.version>4.0.1</quarkus.platform.version>
 
         <skipITs>true</skipITs>
-        <surefire-plugin.version>3.6.1</surefire-plugin.version>
+        <surefire-plugin.version>3.7.0</surefire-plugin.version>
         <quarkus-web-bundler.version>4.0.0</quarkus-web-bundler.version>
         <quarkus-playwright.version>4.0.0</quarkus-playwright.version>
         <quarkus.qute-web.version>3.4.5</quarkus.qute-web.version>
